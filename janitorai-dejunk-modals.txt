@@ -1,0 +1,28 @@
+! Title: JanitorAI Dejunk — modal killer (aggressive, optional)
+! Description: Stops the Plus upsell modal, the Premium pitch dialog and the
+!              "cap reached" popup from EVER mounting by blocking their
+!              lazy-loaded code chunks on JanitorAI's CDN (hash-agnostic:
+!              matches future rebuilds). CSS hides are belt-and-suspenders.
+! Version: 1.0.0 (2026-12-19)
+! License: MIT
+!
+! NOTE: If the app ever fails to load a chat or the page freezes behind an
+! invisible overlay: toggle THIS list off in Orion (Manage Content Blocker),
+! then tap the Un-Nag bookmarklet once. The safe list can stay on.
+!
+! ---- network: block the nag-modal code chunks (js + css) ----
+||frontend-production-assets.b-cdn.net/PlusUpsellModal*
+||frontend-production-assets.b-cdn.net/PremiumPitch*
+||frontend-production-assets.b-cdn.net/CapReachedModal*
+!
+! ---- CSS backup hides (unique semantic stems, hash-agnostic) ----
+janitorai.com##[class*="_plusSurface_"]
+janitorai.com##[class*="_launchSurface_"]
+janitorai.com##[class*="_mobileSheetSurface_"]
+janitorai.com##[class*="_scrim_"]
+janitorai.com##[class*="_backdrop_"]
+janitorai.com##[class*="_pitch_"]
+janitorai.com##[class*="_janitorPlusLogo_"]
+janitorai.com##[class*="_overlay_1fel2"]
+janitorai.com##[class*="_dialog_1fel2"]
+janitorai.com##aside[class*="_nudge_"]
